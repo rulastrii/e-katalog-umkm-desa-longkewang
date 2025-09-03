@@ -3,7 +3,7 @@
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
+          <a href="{{ route('admin.dashboard') }}" class="logo d-flex align-items-center">
             <h1 class="sitename" style="display: flex; align-items: center; gap: 8px;">
     <i class="bi bi-shop-window" style="color: #4CAF50; font-size: 1.8rem;"></i>
     <span style="color: #4CAF50; font-weight: bold;">e-<span style="color: #D4A017;">Katalog</span></span>

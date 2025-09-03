@@ -11,16 +11,13 @@ use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProfilDesaController;
 use App\Http\Controllers\AuthController; // Jika login manual
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\ContactController;
 
 // ===================
 // 🔓 Halaman Publik
 // ===================
-Route::get('/', fn() => view('beranda'))->name('beranda');
-
-Route::prefix('produk')->group(function () {
-    Route::get('/', fn() => view('produk.index'))->name('produk.index');
-    Route::get('/{id}', fn($id) => view('produk.show', ['id' => $id]))->name('produk.show');
-});
+ Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
 Route::prefix('umkm')->group(function () {
     Route::get('/', fn() => view('umkm.index'))->name('umkm.index');
@@ -29,8 +26,12 @@ Route::prefix('umkm')->group(function () {
 
 
 Route::get('/profile-desa', fn() => view('profile_desa'))->name('profile_desa');
-Route::get('/dokumentasi', fn() => view('dokumentasi.index'))->name('dokumentasi.index');
-Route::get('/kontak', fn() => view('kontak'))->name('kontak');
+Route::post('/kontak', [ContactController::class, 'store'])->name('kontak.store');
+Route::get('/terms', fn() => view('terms'))->name('terms');
+Route::get('/privacy', fn() => view('privacy'))->name('privacy');
+
+Route::get('/produk/{id}', [ProdukController::class, 'show_public'])->name('produk.show');
+Route::get('/dokumentasi/{id}', [DokumentasiController::class, 'show_public'])->name('dokumentasi.show');
 
 
 // ===================

@@ -19,12 +19,13 @@ class Produk extends Model
     ];
 
     public function kategori()
-    {
-        return $this->belongsTo(KategoriProduk::class, 'kategori_id');
-    }
+{
+    return $this->belongsTo(KategoriProduk::class, 'kategori_id');
+}
 
-    public function umkm()
-    {
-        return $this->belongsTo(Umkm::class, 'umkm_id');
-    }
+public function umkm()
+{
+    return $this->belongsTo(Umkm::class, 'umkm_id');
+}
+
 }

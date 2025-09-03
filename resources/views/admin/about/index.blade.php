@@ -55,6 +55,8 @@
                         <td>{{ $item->phone ?? '-' }}</td>
                         <td>{{ $item->address ?? '-' }}</td>
                         <td class="text-end">
+						
+    <div class="d-inline-flex gap-1">
                             <button 
     class="btn btn-sm btn-outline-warning btnEditAbout"
     data-url="{{ route('admin.about.update', $item->id) }}"
@@ -83,6 +85,7 @@
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </form>
+							</div>
                         </td>
                     </tr>
                     @empty

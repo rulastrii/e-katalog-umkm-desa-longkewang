@@ -1,31 +1,61 @@
 <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+      <a href="{{ route('beranda') }}" class="logo d-flex align-items-center me-auto me-xl-0">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">Lumia</h1>
+       <h1 class="sitename" style="display: flex; align-items: center; gap: 8px;">
+    	   <img src="{{ asset('assets/img/logo desa.jpeg') }}" alt="" data-aos="fade-in">
+
+	<i class="bi bi-shop-window" style="color: #4CAF50; font-size: 1.8rem;"></i>
+    <span style="color: #4CAF50; font-weight: bold;">e-<span style="color: #D4A017;">Katalog</span></span>
+</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="#{{ route('beranda') }}" class="active">Home</a></li>
-          <li><a href="#}">About</a></li>
-          <li><a href="#{{ route('umkm.index') }}">UMKM</a></li>
-          <li><a href="#{{ route('produk.index') }}">Produk</a></li>
-          <li><a href="#{{ route('dokumentasi.index') }}">Dokumentasi</a></li>
-          <li><a href="#{{ route('profile_desa') }}">Profile Desa</a></li>
-          <li><a href="#{{ route('kontak') }}">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
+    <ul>
+        <li>
+            <a href="{{ route('beranda') }}" 
+               class="{{ Request::routeIs('beranda') ? 'active' : '' }}">
+               Home
+            </a>
+        </li>
+        <li>
+            <a href="#about" 
+               class="{{ Request::routeIs('#about') ? 'active' : '' }}">
+               About
+            </a>
+        </li>
+        <li>
+            <a href="#portfolio" 
+               class="{{ Request::routeIs('#portfolio') ? 'active' : '' }}">
+               Produk
+            </a>
+        </li>
+        <li>
+            <a href="#services" 
+               class="{{ Request::routeIs('#services') ? 'active' : '' }}">
+               Dokumentasi
+            </a>
+        </li>
+        <li>
+            <a href="#what-we-do" 
+               class="{{ Request::routeIs('#what-we-do') ? 'active' : '' }}">
+               Profile Desa
+            </a>
+        </li>
+        <li>
+            <a href="#contact" 
+               class="{{ Request::routeIs('#contact') ? 'active' : '' }}">
+               Contact
+            </a>
+        </li>
+    </ul>
+    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
 
-      <div class="header-social-links">
-        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
-      </div>
+
+
 
     </div>
   </header>

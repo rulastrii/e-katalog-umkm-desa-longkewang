@@ -22,6 +22,17 @@ class ProdukController extends Controller
     return view('admin.produk.index', compact('produk', 'kategori', 'umkm'));
 }
 
+public function show($id)
+{
+    $produk = Produk::with(['umkm', 'kategori'])->findOrFail($id);
+    return view('admin.produk.show', compact('produk'));
+}
+
+public function show_public($id)
+{
+    $produk = Produk::with(['umkm', 'kategori'])->findOrFail($id);
+    return view('produk.show', compact('produk'));
+}
 
     public function create()
     {

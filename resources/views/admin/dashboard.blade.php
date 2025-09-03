@@ -4,14 +4,18 @@
         <!-- Hero Section -->
     <section id="hero" class="hero section dark-background">
 
-      <img src="{{ asset('assets/img/hero-bg.jpg') }}" alt="" data-aos="fade-in">
+      <img src="{{ asset('assets/img/hero-bg.jpeg') }}" alt="" data-aos="fade-in">
 
       <div class="container text-center" data-aos="fade-up" data-aos-delay="100">
         <div class="row justify-content-center">
           <div class="col-lg-8">
-            <h2>Welcome to Our Lumia</h2>
-            <p>We are team of talented designers making websites with Bootstrap</p>
-            <a href="#about" class="btn-get-started">Get Started</a>
+            <h2>Selamat Datang di E-Katalog UMKM Desa Longkewang</h2>
+<p>
+    Temukan informasi, produk unggulan, dan nomor WhatsApp pemilik UMKM  
+    untuk mendukung dan mengenal lebih dekat pelaku usaha Desa Longkewang.
+</p>
+
+            <a href="#portfolio" class="btn-get-started">Lihat Daftar Produk</a>
           </div>
         </div>
       </div>
@@ -317,7 +321,7 @@
                         <div class="doc-overlay text-center p-3">
                             <h5 class="fw-bold text-white mb-2">{{ $doc->judul }}</h5>
                             <p class="text-white-50 small">{{ Str::limit($doc->isi, 80) }}</p>
-                            <a href="#" class="btn btn-sm btn-light rounded-pill px-3">
+                            <a href="{{ route('admin.dokumentasi.show', $doc->id) }}" class="btn btn-sm btn-light rounded-pill px-3">
                                 Lihat Detail
                             </a>
                         </div>
@@ -402,9 +406,10 @@
                            class="glightbox">
                             <i class="bi bi-zoom-in"></i>
                         </a>
-                        <a href="{{ route('produk.show', $p->id) }}" title="Detail Produk">
-                            <i class="bi bi-link-45deg"></i>
-                        </a>
+                       <a href="{{ route('admin.produk.show', $p->id) }}" title="Detail Produk">
+    <i class="bi bi-link-45deg"></i>
+</a>
+
                     </div>
                 </div>
                 <div class="product-info">
@@ -569,14 +574,13 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
-    <!-- Testimonials Section -->
+    <!-- Testimonials Section 
     <section id="testimonials" class="testimonials section light-background">
 
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Testimonials</h2>
         <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
+      </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
@@ -622,7 +626,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
               </div>
-            </div><!-- End testimonial item -->
+            </div>
 
             <div class="swiper-slide">
               <div class="testimonial-item">
@@ -638,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
               </div>
-            </div><!-- End testimonial item -->
+            </div>
 
             <div class="swiper-slide">
               <div class="testimonial-item">
@@ -654,7 +658,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
               </div>
-            </div><!-- End testimonial item -->
+            </div>
 
             <div class="swiper-slide">
               <div class="testimonial-item">
@@ -670,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
               </div>
-            </div><!-- End testimonial item -->
+            </div>
 
             <div class="swiper-slide">
               <div class="testimonial-item">
@@ -686,7 +690,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   <i class="bi bi-quote quote-icon-right"></i>
                 </p>
               </div>
-            </div><!-- End testimonial item -->
+            </div>
 
           </div>
           <div class="swiper-pagination"></div>
@@ -694,9 +698,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
       </div>
 
-    </section><!-- /Testimonials Section -->
+    </section> -->
 
-  <section class="team-15 team section py-5" id="team" style="background: #f8f9fa;">
+  <!-- <section class="team-15 team section py-5" id="team" style="background: #f8f9fa;">
     <div class="container section-title mb-5 text-center" data-aos="fade-up">
         <h2 class="fw-bold">Teams</h2>
         <p class="text-muted">Kami adalah tim yang berdedikasi untuk memberikan yang terbaik.</p>
@@ -758,40 +762,83 @@ document.addEventListener('DOMContentLoaded', function() {
     width: 160px;
     height: 160px;
 }
+</style>  -->
+
+
+
+ <!-- Contact Section -->
+<section id="contact" class="contact section">
+
+  <div class="container section-title text-center mb-5" data-aos="fade-up">
+    <h2 class="fw-bold">Contact Messages</h2>
+    <p class="text-muted">Pesan yang dikirim oleh pengunjung website.</p>
+  </div>
+
+  <!-- Tambahkan pembungkus scroll -->
+  <div class="container scroll-container" data-aos="fade-up" data-aos-delay="100">
+    @forelse($kontak as $item)
+      <div class="card mb-4 border-0 shadow-sm rounded-4 message-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0 text-primary fw-semibold">
+              <i class="bi bi-person-circle me-2"></i>{{ $item->nama }}
+            </h5>
+            <span class="badge bg-light text-muted small">
+              {{ \Carbon\Carbon::parse($item->created_at)->format('d M Y, H:i') }}
+            </span>
+          </div>
+          <p class="mb-1 text-muted small">
+            <i class="bi bi-envelope me-1"></i>{{ $item->email ?? '-' }}
+          </p>
+          <p class="card-text mt-3 fs-6">
+            {{ $item->pesan }}
+          </p>
+        </div>
+      </div>
+    @empty
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body text-center text-muted py-5">
+          <i class="bi bi-chat-dots fs-1 text-primary d-block mb-3"></i>
+          <p class="mb-0 fw-semibold">Belum ada pesan yang masuk</p>
+        </div>
+      </div>
+    @endforelse
+  </div>
+
+</section>
+
+<!-- Tambahkan sedikit style custom -->
+<style>
+  .message-card {
+    transition: all 0.3s ease-in-out;
+    border-left: 5px solid #0d6efd;
+  }
+  .message-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  /* Scroll khusus jika pesan banyak */
+  .scroll-container {
+    max-height: 600px; /* atur tinggi maksimal (bisa 400/500px sesuai kebutuhan) */
+    overflow-y: auto;
+    padding-right: 5px; /* biar tidak ketutupan scrollbar */
+  }
+
+  /* Scrollbar lebih cantik */
+  .scroll-container::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scroll-container::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 10px;
+  }
+  .scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
 </style>
 
-
-
-   <!-- Contact Section -->
-<section id="contact" class="contact section">
-    <div class="container section-title" data-aos="fade-up">
-        <h2>Contact Messages</h2>
-        <p>Pesan yang dikirim oleh pengunjung website.</p>
-    </div>
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-        @forelse($kontak as $item)
-            <div class="info-item mb-4 p-3 border rounded shadow-sm">
-                <h5 class="mb-1 text-primary"><i class="bi bi-person-circle me-2"></i>{{ $item->nama }}</h5>
-                <small class="text-muted d-block mb-2">
-                    <i class="bi bi-envelope me-1"></i> {{ $item->email ?? '-' }} | 
-                    {{ \Carbon\Carbon::parse($item->created_at)->format('d M Y') }}
-                </small>
-                <p class="mb-0">{{ $item->pesan }}</p>
-            </div>
-        @empty
-           <div class="card border-0 shadow-sm">
-    <div class="card-body text-center text-muted">
-        <i class="bi bi-info-circle fs-3 text-primary d-block mb-2"></i>
-        <p class="mb-0 fw-semibold">Belum ada data Kontak</p>
-    </div>
-</div>
-
-
-
-        @endforelse
-    </div>
-</section>
 
 
 @endsection

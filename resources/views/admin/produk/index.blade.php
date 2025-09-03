@@ -165,6 +165,23 @@
                     <input type="file" name="foto_produk" class="form-control">
                 </div>
             </div>
+			<div class="mb-3">
+    <label class="form-label">UMKM</label>
+    <select name="umkm_id" id="umkm_id" class="form-select" required>
+        <option value="">-- Pilih UMKM --</option>
+        @foreach($umkm as $item)
+            <option value="{{ $item->id }}" data-wa="{{ $item->no_wa }}">
+                {{ $item->nama_umkm }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">No. WA</label>
+    <input type="text" id="no_wa" class="form-control" readonly>
+</div>
+
             <div class="modal-footer justify-content-between">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                 <button type="submit" class="btn btn-success">Simpan</button>
@@ -190,6 +207,22 @@
                     <label class="form-label">Nama Produk</label>
                     <input type="text" name="nama_produk" id="edit_nama_produk" class="form-control" required>
                 </div>
+                
+                <!-- Tambahin UMKM -->
+                <div class="mb-3">
+                    <label class="form-label">UMKM</label>
+                    <select name="umkm_id" id="edit_umkm_id" class="form-select" required>
+                        <option value="">-- Pilih UMKM --</option>
+                        @foreach($umkm as $u)
+                            <option value="{{ $u->id }}" data-wa="{{ $u->no_wa }}">{{ $u->nama_umkm }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nomor WhatsApp</label>
+                    <input type="text" id="edit_no_wa" class="form-control" readonly>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label">Kategori</label>
                     <select name="kategori_id" id="edit_kategori_id" class="form-select">
@@ -227,6 +260,7 @@
 <!-- Script -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // Saat klik tombol edit
         document.querySelectorAll('.btnEditProduk').forEach(button => {
             button.addEventListener('click', function () {
                 const form = document.getElementById('editProdukForm');
@@ -236,9 +270,23 @@
                 document.getElementById('edit_harga').value = this.getAttribute('data-harga');
                 document.getElementById('edit_stok').value = this.getAttribute('data-stok');
                 document.getElementById('edit_kategori_id').value = this.getAttribute('data-kategori');
+                
+                // Set UMKM
+                let umkmId = this.getAttribute('data-umkm');
+                let umkmSelect = document.getElementById('edit_umkm_id');
+                umkmSelect.value = umkmId;
+                let selectedOption = umkmSelect.options[umkmSelect.selectedIndex];
+                document.getElementById('edit_no_wa').value = selectedOption.getAttribute('data-wa') || '';
             });
         });
 
+        // Saat pilih UMKM -> update otomatis no.wa
+        document.getElementById('edit_umkm_id').addEventListener('change', function () {
+            let wa = this.options[this.selectedIndex].getAttribute('data-wa');
+            document.getElementById('edit_no_wa').value = wa || '';
+        });
+
+        // Konfirmasi hapus
         document.querySelectorAll('.form-delete').forEach(form => {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -268,4 +316,18 @@
         });
     });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const umkmSelect = document.getElementById("umkm_id");
+    const noWaInput  = document.getElementById("no_wa");
+
+    umkmSelect.addEventListener("change", function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const noWa = selectedOption.getAttribute("data-wa") || "";
+        noWaInput.value = noWa;
+    });
+});
+</script>
+
 @endsection

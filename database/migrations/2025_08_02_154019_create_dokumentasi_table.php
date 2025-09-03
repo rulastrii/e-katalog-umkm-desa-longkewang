@@ -13,7 +13,8 @@ return new class extends Migration {
             $table->text('isi')->nullable();
             $table->date('tanggal')->nullable();
             $table->string('foto')->nullable();
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps(); // otomatis buat created_at dan updated_at
+
         });
     }
 

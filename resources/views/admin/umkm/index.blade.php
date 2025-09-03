@@ -57,37 +57,40 @@
                             </span>
                         </td>
                         <td class="text-end">
-                            <!-- Edit -->
-                            <button 
-                                class="btn btn-sm btn-outline-warning btnEditUMKM"
-                                data-id="{{ $item->id }}"
-                                data-nama="{{ $item->nama_umkm }}"
-                                data-pemilik="{{ $item->pemilik }}"
-                                data-deskripsi="{{ $item->deskripsi }}"
-                                data-alamat="{{ $item->alamat }}"
-                                data-no_wa="{{ $item->no_wa }}"
-                                data-email="{{ $item->email }}"
-                                data-url="{{ route('admin.umkm.update', $item->id) }}"
-                                data-bs-toggle="modal"
-                                data-bs-target="#editModalUMKM"
-                                title="Edit UMKM"
-                            >
-                                <i class="fa fa-pen-to-square"></i>
-                            </button>
+    <div class="d-inline-flex gap-1">
+        <!-- Edit -->
+        <button 
+            class="btn btn-sm btn-outline-warning btnEditUMKM"
+            data-id="{{ $item->id }}"
+            data-nama="{{ $item->nama_umkm }}"
+            data-pemilik="{{ $item->pemilik }}"
+            data-deskripsi="{{ $item->deskripsi }}"
+            data-alamat="{{ $item->alamat }}"
+            data-no_wa="{{ $item->no_wa }}"
+            data-email="{{ $item->email }}"
+            data-url="{{ route('admin.umkm.update', $item->id) }}"
+            data-bs-toggle="modal"
+            data-bs-target="#editModalUMKM"
+            title="Edit UMKM"
+        >
+            <i class="fa fa-pen-to-square"></i>
+        </button>
 
-                            <!-- Hapus -->
-                            <form action="{{ route('admin.umkm.destroy', $item->id) }}" method="POST" class="d-inline form-delete">
-                                @csrf
-                                @method('DELETE')
-                                <button 
-                                    type="submit" 
-                                    class="btn btn-sm btn-outline-danger"
-                                    title="Hapus UMKM"
-                                >
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            </form>
-                        </td>
+        <!-- Hapus -->
+        <form action="{{ route('admin.umkm.destroy', $item->id) }}" method="POST" class="form-delete">
+            @csrf
+            @method('DELETE')
+            <button 
+                type="submit" 
+                class="btn btn-sm btn-outline-danger"
+                title="Hapus UMKM"
+            >
+                <i class="fa fa-trash"></i>
+            </button>
+        </form>
+    </div>
+</td>
+
                     </tr>
                     @empty
                     <tr>
